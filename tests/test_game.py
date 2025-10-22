@@ -23,7 +23,7 @@ def test_horizontal_win():
 
     # Check if last piece (col 3) triggers win
     assert logic.check_winner(5, 3), "Horizontal win not detected!"
-    print("✅ Horizontal win detection works")
+    print("Horizontal win detection works")
 
 
 def test_vertical_win():
@@ -38,7 +38,7 @@ def test_vertical_win():
 
     # Check if last piece triggers win
     assert logic.check_winner(2, 0), "Vertical win not detected!"
-    print("✅ Vertical win detection works")
+    print("Vertical win detection works")
 
 
 def test_diagonal_win():
@@ -69,7 +69,7 @@ def test_diagonal_win():
 
     # Check diagonal win
     assert logic.check_winner(5, 3), "Diagonal win not detected!"
-    print("✅ Diagonal win detection works")
+    print("Diagonal win detection works")
 
 
 def test_gravity():
@@ -83,7 +83,7 @@ def test_gravity():
     row = board.drop_piece(0, player)
     assert row == 4, "Piece didn't stack correctly!"
 
-    print("✅ Gravity works correctly")
+    print("Gravity works correctly")
 
 
 def test_full_column():
@@ -97,7 +97,7 @@ def test_full_column():
 
     assert board.is_column_full(0), "Full column not detected!"
     assert board.drop_piece(0, player) is None, "Piece added to full column!"
-    print("✅ Full column detection works")
+    print("Full column detection works")
 
 
 if __name__ == "__main__":
@@ -107,4 +107,4 @@ if __name__ == "__main__":
     test_vertical_win()
     test_diagonal_win()
     test_full_column()
-    print("\n🎉 All tests passed!")
+    print("\nAll tests passed!")

@@ -11,7 +11,7 @@ import config
 print("Testing edge cases...\n")
 
 # Test 1: Configuration validation
-print("✅ Test 1: Valid configuration")
+print("Test 1: Valid configuration")
 assert config.ROWS > 0, "ROWS must be positive"
 assert config.COLS > 0, "COLS must be positive"
 assert config.WIN_LENGTH > 0, "WIN_LENGTH must be positive"
@@ -22,7 +22,7 @@ print(
 )
 
 # Test 2: Board edge cases
-print("\n✅ Test 2: Board handles edge cases")
+print("\nTest 2: Board handles edge cases")
 from src.game.board import Board
 from src.game.player import Player
 
@@ -37,7 +37,7 @@ assert board.get_cell(0, 100) is None, "Out of bounds col should return None"
 print("   Board handles out-of-bounds access gracefully")
 
 # Test 3: Full column handling
-print("\n✅ Test 3: Full column handling")
+print("\nTest 3: Full column handling")
 small_board = Board(2, 2)
 small_board.drop_piece(0, p1)
 small_board.drop_piece(0, p1)
@@ -47,7 +47,7 @@ assert small_board.is_column_full(0), "Column should be detected as full"
 print("   Full column properly detected and handled")
 
 # Test 4: Win detection doesn't crash with edge pieces
-print("\n✅ Test 4: Win detection at board edges")
+print("\nTest 4: Win detection at board edges")
 from src.game.game_logic import GameLogic
 
 edge_board = Board(6, 7)
@@ -63,7 +63,7 @@ assert not logic.check_winner(5, 6), "No winner yet"
 print("   Win detection works correctly at board edges")
 
 # Test 5: Tie detection
-print("\n✅ Test 5: Tie detection")
+print("\nTest 5: Tie detection")
 p2 = Player("O", "Test2")
 tie_board = Board(2, 2)
 tie_logic = GameLogic(tie_board, 4)  # Impossible to win
@@ -79,7 +79,7 @@ assert not tie_logic.check_winner(0, 0), "No winner in tie game"
 print("   Tie properly detected when board is full")
 
 # Test 6: Multiple players support
-print("\n✅ Test 6: Multiple players (3+)")
+print("\nTest 6: Multiple players (3+)")
 p3 = Player("Z", "Test3")
 multi_board = Board(6, 7)
 multi_logic = GameLogic(multi_board, 4)
@@ -94,14 +94,14 @@ assert multi_board.get_cell(5, 1) == p2
 assert multi_board.get_cell(5, 2) == p3
 print("   Multiple players (3+) supported correctly")
 
-print("\n🎉 All edge case tests passed!")
-print("\n📋 Input error handling checklist:")
-print("   ✅ Empty input (caught by ValueError)")
-print("   ✅ Non-numeric input (caught by ValueError)")
-print("   ✅ Negative numbers (validated in range check)")
-print("   ✅ Numbers too large (validated in range check)")
-print("   ✅ Decimals (caught by ValueError)")
-print("   ✅ Column full (explicitly checked)")
-print("   ✅ Ctrl+C / KeyboardInterrupt (handled)")
-print("   ✅ Ctrl+D / EOFError (handled)")
-print("   ✅ Invalid config (validated on startup)")
+print("\nAll edge case tests passed!")
+print("\nInput error handling checklist:")
+print("   Empty input (caught by ValueError)")
+print("   Non-numeric input (caught by ValueError)")
+print("   Negative numbers (validated in range check)")
+print("   Numbers too large (validated in range check)")
+print("   Decimals (caught by ValueError)")
+print("   Column full (explicitly checked)")
+print("   Ctrl+C / KeyboardInterrupt (handled)")
+print("   Ctrl+D / EOFError (handled)")
+print("   Invalid config (validated on startup)")

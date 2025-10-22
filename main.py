@@ -42,7 +42,7 @@ def play_game(ui: ConsoleUI, players: list[Player]) -> None:
 
         # This should never happen due to validation, but just in case
         if row is None:
-            print("❌ Unexpected error: column full")
+            print("Unexpected error: column full")
             continue
 
         # Clear screen for clean display
@@ -71,21 +71,21 @@ def main() -> None:
     """Main entry point with replay functionality."""
     # Validate configuration
     if config.ROWS <= 0 or config.COLS <= 0:
-        print("❌ Error: Board dimensions must be positive numbers.")
+        print("ERROR: Board dimensions must be positive numbers.")
         exit(1)
 
     if config.WIN_LENGTH <= 0:
-        print("❌ Error: WIN_LENGTH must be a positive number.")
+        print("ERROR: WIN_LENGTH must be a positive number.")
         exit(1)
 
     if config.WIN_LENGTH > max(config.ROWS, config.COLS):
         print(
-            f"❌ Error: WIN_LENGTH ({config.WIN_LENGTH}) cannot be greater than max board dimension ({max(config.ROWS, config.COLS)})."
+            f"ERROR: WIN_LENGTH ({config.WIN_LENGTH}) cannot be greater than max board dimension ({max(config.ROWS, config.COLS)})."
         )
         exit(1)
 
     if len(config.PLAYER_SYMBOLS) < 2:
-        print("❌ Error: At least 2 players are required.")
+        print("ERROR: At least 2 players are required.")
         exit(1)
 
     # Initialize UI
@@ -107,7 +107,7 @@ def main() -> None:
         play_again = ui.ask_play_again()
 
     # Goodbye message
-    print("\n👋 Thanks for playing! Goodbye!\n")
+    print("\nThanks for playing! Bye!\n")
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ def test_visual():
     ui.show_welcome()
     ui.render_board(board)
 
-    print("Visual test - Board should display correctly above ☝️")
+    print("Visual test - Board should display correctly above")
 
 
 if __name__ == "__main__":

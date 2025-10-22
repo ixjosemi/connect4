@@ -75,20 +75,20 @@ class ConsoleUI:
 
                 # Validate range (1-indexed for user, convert to 0-indexed)
                 if col_number < 1 or col_number > board.cols:
-                    print(f"❌ The column must be between 1 and {board.cols}.")
+                    print(f"The column must be between 1 and {board.cols}.")
                     continue
 
                 col_index = col_number - 1
 
                 # Check if column is full
                 if board.is_column_full(col_index):
-                    print("❌ That column is full, choose another.")
+                    print("That column is full, choose another.")
                     continue
 
                 return col_index
 
             except ValueError:
-                print("❌ Please enter a valid number.")
+                print("Please enter a valid number.")
             except (KeyboardInterrupt, EOFError):
                 print("\n\nGame cancelled by the user.")
                 exit(0)
@@ -133,7 +133,7 @@ class ConsoleUI:
         while True:
             try:
                 response = input("\nPlay again? (y/n): ").strip().lower()
-                if response in ["y", "yes", "s", "si", "sí"]:
+                if response in ["y", "yes"]:
                     return True
                 elif response in ["n", "no"]:
                     return False
